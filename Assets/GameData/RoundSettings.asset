@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoundSettings
   roundSeconds: 60
   pointsPerTile: 1
-  wrongTapPenaltySeconds: 2
-  coldestLitSeconds: 1
-  warmestLitSeconds: 0.3
+  wrongTapPenaltySeconds: 5
+  coldestLitSeconds: 1.2
+  warmestLitSeconds: 0.6
   blinkSeconds: 0.2
   minimumLightIntervalSeconds: 0.3
   maximumLightIntervalSeconds: 1.5

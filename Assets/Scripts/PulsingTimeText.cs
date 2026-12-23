@@ -9,20 +9,25 @@ public class PulsingTimeText
 
 	private int displayedSeconds = 0;
 
-	public void Show(float remainingSeconds)
+	public void Show(float remainingSeconds, bool isTimeLow)
 	{
 		int previousSeconds = displayedSeconds;
-		displayedSeconds = Mathf.CeilToInt(remainingSeconds);
-		ShowDisplayedSeconds();
-		if (displayedSeconds < previousSeconds)
+		ShowWithoutPulse(remainingSeconds);
+		if (displayedSeconds > previousSeconds)
+		{
+			pulseAnimation.Rewind();
+		}
+
+		if (isTimeLow && displayedSeconds < previousSeconds)
 		{
 			pulseAnimation.Play();
 		}
 	}
 
-	private void ShowDisplayedSeconds()
+	public void ShowWithoutPulse(float remainingSeconds)
 	{
 		const int SecondsPerMinute = 60;
+		displayedSeconds = Mathf.CeilToInt(remainingSeconds);
 		int minutes = displayedSeconds / SecondsPerMinute;
 		int seconds = displayedSeconds % SecondsPerMinute;
 		text.text = string.Format("{0}:{1:00}", minutes, seconds);

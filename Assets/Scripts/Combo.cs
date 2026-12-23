@@ -23,14 +23,18 @@ public class Combo
 		comboText.Hide();
 	}
 
-	public void Increase()
+	// Returns whether the tap is celebrated: the stage went up or is at its maximum.
+	public bool Increase()
 	{
 		int previousStage = Stage;
 		chainedTaps++;
-		if (Stage > previousStage)
+		bool isCelebrated = Stage > previousStage || Stage == settings.maximumStage;
+		if (isCelebrated)
 		{
 			comboText.ShowUpgrade(Stage);
 		}
+
+		return isCelebrated;
 	}
 
 	public void Break()

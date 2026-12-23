@@ -8,20 +8,22 @@ public class RoundTimer
 	private float endTime = 0f;
 
 	public bool IsOver { get { return Time.time >= endTime; } }
+	private float RemainingSeconds { get { return Mathf.Max(0f, endTime - Time.time); } }
 
 	public void Begin(float seconds)
 	{
 		endTime = Time.time + seconds;
+		timeGauge.Reset();
 	}
 
-	public void RemoveSeconds(float seconds)
+	public void ApplyPenalty(float seconds)
 	{
 		endTime -= seconds;
+		timeGauge.ShowPenalty(RemainingSeconds);
 	}
 
 	public void Show(RoundSettings settings)
 	{
-		float remainingSeconds = Mathf.Max(0f, endTime - Time.time);
-		timeGauge.Show(remainingSeconds, settings);
+		timeGauge.Show(RemainingSeconds, settings);
 	}
 }

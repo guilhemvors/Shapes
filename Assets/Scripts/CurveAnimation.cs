@@ -8,6 +8,8 @@ public abstract class CurveAnimation : MonoBehaviour
 
 	public float DurationSeconds { get { return valueOverSeconds[valueOverSeconds.length - 1].time; } }
 
+	protected float ElapsedSeconds { get { return Time.time - startTime; } }
+
 	public void Play()
 	{
 		enabled = true;
@@ -37,7 +39,7 @@ public abstract class CurveAnimation : MonoBehaviour
 
 	private void ApplyCurrentValue()
 	{
-		float value = valueOverSeconds.Evaluate(Time.time - startTime);
+		float value = valueOverSeconds.Evaluate(ElapsedSeconds);
 		ApplyValue(value);
 	}
 }

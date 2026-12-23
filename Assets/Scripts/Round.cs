@@ -18,14 +18,14 @@ public class Round
 		timer.Show(settings);
 	}
 
-	public void RewardTap()
+	public void RewardTap(ColorPalette colorPalette)
 	{
-		scoring.RewardTap(settings.pointsPerTile);
+		scoring.RewardTap(settings.pointsPerTile, colorPalette);
 	}
 
 	public void PenalizeTap()
 	{
-		timer.RemoveSeconds(settings.wrongTapPenaltySeconds);
+		timer.ApplyPenalty(settings.wrongTapPenaltySeconds);
 		BreakCombo();
 	}
 

@@ -62,7 +62,7 @@ public class ButtonContainer : MonoBehaviour
 			PopAnimation bounceAnimation = button.tapFeedback.litTapAnimation;
 			button.shapeLight.Press(bounceAnimation.DurationSeconds);
 			bounceAnimation.Play();
-			round.RewardTap();
+			round.RewardTap(shapeGrid.colorPalette);
 		}
 		else
 		{
@@ -75,6 +75,7 @@ public class ButtonContainer : MonoBehaviour
 	private void EndRound()
 	{
 		shapeGrid.TurnOffAllShapes();
+		round.scoring.comboEffect.Clear();
 		endScreen.Show(round.scoring.score);
 		enabled = false;
 	}

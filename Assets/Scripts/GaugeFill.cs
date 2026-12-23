@@ -7,9 +7,9 @@ public class GaugeFill
 	public InterfaceColor normalColor = null;
 	public InterfaceColor lowTimeColor = null;
 
-	public void Show(float fillRatio, bool isTimeLow)
+	public void Show(float fillRatio, bool usesLowTimeColor)
 	{
-		InterfaceColor currentColor = isTimeLow ? lowTimeColor : normalColor;
+		InterfaceColor currentColor = usesLowTimeColor ? lowTimeColor : normalColor;
 		image.fillAmount = fillRatio;
 		image.color = currentColor.color;
 	}
