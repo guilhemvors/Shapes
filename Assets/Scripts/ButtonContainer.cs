@@ -76,7 +76,7 @@ public class ButtonContainer : MonoBehaviour
 	{
 		shapeGrid.TurnOffAllShapes();
 		round.scoring.comboEffect.Clear();
-		endScreen.Show(round.scoring.score);
+		endScreen.Show(round.scoring.score, shapeGrid.colorPalette);
 		enabled = false;
 	}
 }
