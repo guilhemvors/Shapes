@@ -8,9 +8,14 @@ public class ScorePanel : MonoBehaviour
 
 	public void Show(int highScore, int otherScore)
 	{
-		highScoreText.text = highScore.ToString();
+		ShowHighScore(highScore);
 		otherScoreText.text = otherScore.ToString();
 		gameObject.SetActive(true);
+	}
+
+	public void ShowHighScore(int highScore)
+	{
+		highScoreText.text = highScore.ToString();
 	}
 
 	public void Hide()

@@ -24,9 +24,22 @@ public class BestScore
 	{
 		if (score > Load())
 		{
-			PlayerPrefs.SetInt(StorageKey, score);
-			PlayerPrefs.Save();
+			Save(score);
 		}
+	}
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+	public void Reset()
+	{
+		PreviousScore = 0;
+		Save(PreviousScore);
+	}
+#endif
+
+	private void Save(int score)
+	{
+		PlayerPrefs.SetInt(StorageKey, score);
+		PlayerPrefs.Save();
 	}
 
 	private int Load()

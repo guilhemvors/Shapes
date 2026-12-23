@@ -22,6 +22,14 @@ public class Score
 		Show();
 	}
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+	public void ResetBestScore()
+	{
+		bestScore.Reset();
+		Show();
+	}
+#endif
+
 	private void Show()
 	{
 		scoreText.text = CurrentScore.ToString();

@@ -39,6 +39,14 @@ public class ButtonContainer : MonoBehaviour
 		enabled = true;
 	}
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+	public void ResetHighScore()
+	{
+		round.scoring.score.ResetBestScore();
+		endScreen.ShowResetHighScore();
+	}
+#endif
+
 	public void SwitchColorPalette(ColorPalette colorPalette)
 	{
 		if (colorPalette == null || colorPalette.litColors.Count == 0)
@@ -76,6 +84,10 @@ public class ButtonContainer : MonoBehaviour
 	{
 		shapeGrid.TurnOffAllShapes();
 		round.scoring.comboEffect.Clear();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+		// Adding 0 saves the score again if the best score was reset after the last point.
+		round.scoring.score.Increase(0);
+#endif
 		endScreen.Show(round.scoring.score, shapeGrid.colorPalette);
 		enabled = false;
 	}

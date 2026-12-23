@@ -22,6 +22,14 @@ public class EndScreen : MonoBehaviour
 		}
 	}
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+	public void ShowResetHighScore()
+	{
+		newHighScorePanel.ShowHighScore(0);
+		highScoreKeptPanel.ShowHighScore(0);
+	}
+#endif
+
 	public void Hide()
 	{
 		celebration.Clear();
