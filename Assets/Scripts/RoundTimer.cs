@@ -1,10 +1,9 @@
-using TMPro;
 using UnityEngine;
 
 [System.Serializable]
 public class RoundTimer
 {
-	public TextMeshProUGUI timeText = null;
+	public TimeGauge timeGauge = new TimeGauge();
 
 	private float endTime = 0f;
 
@@ -20,13 +19,9 @@ public class RoundTimer
 		endTime -= seconds;
 	}
 
-	public void Show()
+	public void Show(RoundSettings settings)
 	{
-		const int SecondsPerMinute = 60;
 		float remainingSeconds = Mathf.Max(0f, endTime - Time.time);
-		int displayedSeconds = Mathf.CeilToInt(remainingSeconds);
-		int minutes = displayedSeconds / SecondsPerMinute;
-		int seconds = displayedSeconds % SecondsPerMinute;
-		timeText.text = string.Format("{0}:{1:00}", minutes, seconds);
+		timeGauge.Show(remainingSeconds, settings);
 	}
 }

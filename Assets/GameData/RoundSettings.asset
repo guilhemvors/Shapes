@@ -15,5 +15,9 @@ MonoBehaviour:
   roundSeconds: 60
   pointsPerTile: 1
   wrongTapPenaltySeconds: 2
-  litSeconds: 2
-  lightIntervalSeconds: 1.2
+  coldestLitSeconds: 1
+  warmestLitSeconds: 0.3
+  blinkSeconds: 0.2
+  minimumLightIntervalSeconds: 0.3
+  maximumLightIntervalSeconds: 1.5
+  lowTimeSeconds: 10

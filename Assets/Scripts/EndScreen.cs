@@ -4,7 +4,6 @@ public class EndScreen : MonoBehaviour
 {
 	public ScorePanel newHighScorePanel = null;
 	public ScorePanel highScoreKeptPanel = null;
-	public RestartButton restartButton = null;
 
 	public void Show(Score score)
 	{
@@ -19,11 +18,6 @@ public class EndScreen : MonoBehaviour
 		{
 			highScoreKeptPanel.Show(previousHighScore, roundScore);
 		}
-	}
-
-	public void ApplyPalette(ColorPalette colorPalette)
-	{
-		restartButton.ApplyPalette(colorPalette);
 	}
 
 	public void Hide()

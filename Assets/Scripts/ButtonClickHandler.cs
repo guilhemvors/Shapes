@@ -8,7 +8,7 @@ public class ButtonClickHandler : MonoBehaviour
 
 	private void Awake()
 	{
-		shapeLight.RememberUnlitColor();
+		shapeLight.appearance.RememberUnlitColor();
 	}
 
 	// Called by the onClick event of the Button component.

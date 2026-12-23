@@ -1,37 +1,48 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 [System.Serializable]
 public class ShapeLight
 {
-	public Image image = null;
+	public TileAppearance appearance = new TileAppearance();
 
-	private Color unlitColor = Color.clear;
-	private float expirationTime = 0f;
+	private TileState state = TileState.Unlit;
+	private float stateEndTime = 0f;
 
-	public bool IsLit { get { return expirationTime > 0f; } }
-	public bool HasExpired { get { return IsLit && Time.time >= expirationTime; } }
-
-	// The image color set in Button.prefab is the only place that stores the unlit color.
-	public void RememberUnlitColor()
-	{
-		unlitColor = image.color;
-	}
+	public bool IsUnlit { get { return state == TileState.Unlit; } }
+	public bool IsLit { get { return state == TileState.Lit; } }
+	public bool HasExpired { get { return !IsUnlit && Time.time >= stateEndTime; } }
+	public bool IsMissed { get { return IsLit && HasExpired; } }
 
 	public void TurnOn(Color color, float duration)
 	{
-		image.color = color;
-		expirationTime = Time.time + duration;
+		appearance.ShowLit(color);
+		EnterState(TileState.Lit, duration);
 	}
 
-	public void ChangeColor(Color color)
+	public void BlinkBeforeExpiry(float blinkSeconds)
 	{
-		image.color = color;
+		float remainingSeconds = stateEndTime - Time.time;
+		if (IsLit && remainingSeconds < blinkSeconds)
+		{
+			appearance.ShowBlink(remainingSeconds / blinkSeconds);
+		}
+	}
+
+	public void Press(float duration)
+	{
+		appearance.ShowPressed();
+		EnterState(TileState.Pressed, duration);
 	}
 
 	public void TurnOff()
 	{
-		image.color = unlitColor;
-		expirationTime = 0f;
+		appearance.ShowUnlit();
+		EnterState(TileState.Unlit, 0f);
+	}
+
+	private void EnterState(TileState newState, float duration)
+	{
+		state = newState;
+		stateEndTime = Time.time + duration;
 	}
 }

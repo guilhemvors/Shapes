@@ -5,18 +5,16 @@ using UnityEngine;
 public class ShapeGrid
 {
 	public List<ButtonClickHandler> buttons = new List<ButtonClickHandler>();
-	public ShapePalette palette = new ShapePalette();
+	public ColorPalette colorPalette = null;
 
 	private float nextLightTime = 0f;
+
+	public bool HasMissedShape { get { return buttons.Exists(button => button.shapeLight.IsMissed); } }
 
 	public void Reset()
 	{
 		nextLightTime = Time.time;
 		TurnOffAllShapes();
-		foreach (ButtonClickHandler button in buttons)
-		{
-			ShowRandomShape(button.shapeLight);
-		}
 	}
 
 	public void TurnOffAllShapes()
@@ -45,35 +43,37 @@ public class ShapeGrid
 			return;
 		}
 
-		nextLightTime = Time.time + settings.lightIntervalSeconds;
-		List<ButtonClickHandler> unlitButtons = buttons.FindAll(button => !button.shapeLight.IsLit);
+		float lightIntervalSeconds = Random.Range(settings.minimumLightIntervalSeconds, settings.maximumLightIntervalSeconds);
+		nextLightTime = Time.time + lightIntervalSeconds;
+		List<ButtonClickHandler> unlitButtons = buttons.FindAll(button => button.shapeLight.IsUnlit);
 		if (unlitButtons.Count > 0)
 		{
 			ButtonClickHandler nextButton = RandomPicker.Pick(unlitButtons);
-			ShowRandomShape(nextButton.shapeLight);
-			nextButton.shapeLight.TurnOn(PickLitColor(), settings.litSeconds);
+			Color litColor = RandomPicker.Pick(colorPalette.litColors);
+			float coldness = colorPalette.GetColdness(litColor);
+			float litSeconds = Mathf.Lerp(settings.warmestLitSeconds, settings.coldestLitSeconds, coldness);
+			nextButton.shapeLight.TurnOn(litColor, litSeconds);
 		}
 	}
 
-	public void SwitchColorPalette(ColorPalette colorPalette)
+	public void BlinkExpiringShapes(float blinkSeconds)
 	{
-		palette.colorPalette = colorPalette;
+		foreach (ButtonClickHandler button in buttons)
+		{
+			button.shapeLight.BlinkBeforeExpiry(blinkSeconds);
+		}
+	}
+
+	public void SwitchColorPalette(ColorPalette newColorPalette)
+	{
+		colorPalette = newColorPalette;
 		foreach (ButtonClickHandler button in buttons)
 		{
 			if (button.shapeLight.IsLit)
 			{
-				button.shapeLight.ChangeColor(PickLitColor());
+				Color litColor = RandomPicker.Pick(colorPalette.litColors);
+				button.shapeLight.appearance.ShowLit(litColor);
 			}
 		}
-	}
-
-	private Color PickLitColor()
-	{
-		return RandomPicker.Pick(palette.colorPalette.litColors);
-	}
-
-	private void ShowRandomShape(ShapeLight shapeLight)
-	{
-		shapeLight.image.sprite = RandomPicker.Pick(palette.sprites);
 	}
 }

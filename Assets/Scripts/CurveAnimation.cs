@@ -6,11 +6,20 @@ public abstract class CurveAnimation : MonoBehaviour
 
 	private float startTime = 0f;
 
+	public float DurationSeconds { get { return valueOverSeconds[valueOverSeconds.length - 1].time; } }
+
 	public void Play()
 	{
 		enabled = true;
 		startTime = Time.time;
 		ApplyCurrentValue();
+	}
+
+	public void Rewind()
+	{
+		enabled = false;
+		float startValue = valueOverSeconds.Evaluate(0f);
+		ApplyValue(startValue);
 	}
 
 	protected abstract void ApplyValue(float value);

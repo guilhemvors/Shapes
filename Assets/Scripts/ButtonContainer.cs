@@ -8,7 +8,6 @@ public class ButtonContainer : MonoBehaviour
 
 	private void Start()
 	{
-		SwitchColorPalette(shapeGrid.palette.colorPalette);
 		StartRound();
 	}
 
@@ -21,8 +20,14 @@ public class ButtonContainer : MonoBehaviour
 			return;
 		}
 
+		if (shapeGrid.HasMissedShape)
+		{
+			round.BreakCombo();
+		}
+
 		shapeGrid.TurnOffExpiredShapes();
 		shapeGrid.LightNextShape(round.settings);
+		shapeGrid.BlinkExpiringShapes(round.settings.blinkSeconds);
 	}
 
 	// Also called by the onClick event of the restart button.
@@ -43,7 +48,6 @@ public class ButtonContainer : MonoBehaviour
 		}
 
 		shapeGrid.SwitchColorPalette(colorPalette);
-		endScreen.ApplyPalette(colorPalette);
 	}
 
 	public void OnShapeTapped(ButtonClickHandler button)
@@ -55,12 +59,14 @@ public class ButtonContainer : MonoBehaviour
 
 		if (button.shapeLight.IsLit)
 		{
-			button.shapeLight.TurnOff();
-			button.tapFeedback.litTapAnimation.Play();
+			PopAnimation bounceAnimation = button.tapFeedback.litTapAnimation;
+			button.shapeLight.Press(bounceAnimation.DurationSeconds);
+			bounceAnimation.Play();
 			round.RewardTap();
 		}
 		else
 		{
+			button.shapeLight.appearance.ShowUnlit();
 			button.tapFeedback.wrongTapAnimation.Play();
 			round.PenalizeTap();
 		}
@@ -69,7 +75,7 @@ public class ButtonContainer : MonoBehaviour
 	private void EndRound()
 	{
 		shapeGrid.TurnOffAllShapes();
-		endScreen.Show(round.score);
+		endScreen.Show(round.scoring.score);
 		enabled = false;
 	}
 }

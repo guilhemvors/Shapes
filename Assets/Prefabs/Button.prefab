@@ -62,14 +62,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.7882353, g: 0.6784314, b: 0.654902, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 20ae2ae3a64832e4a98902a735e6caab, type: 3}
+  m_Sprite: {fileID: 3286163911610860551, guid: 378d3dd7f18cf7d499d65d1181b4b58c, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -98,7 +98,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
@@ -137,7 +137,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buttonContainer: {fileID: 0}
   shapeLight:
-    image: {fileID: 7850278644095943203}
+    appearance:
+      image: {fileID: 7850278644095943203}
+      pressedSprite: {fileID: 3286163911610860551, guid: efd3c7d42767fc84f98d509f6675a83b, type: 3}
   tapFeedback:
     litTapAnimation: {fileID: 709648746733559457}
     wrongTapAnimation: {fileID: 5802151532960360371}
@@ -158,7 +160,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0.88
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -166,8 +168,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.05
-      value: 0.86
+      time: 0.07
+      value: 1.06
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -175,16 +177,7 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.13
-      value: 1.07
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.22
+      time: 0.12
       value: 1
       inSlope: 0
       outSlope: 0
