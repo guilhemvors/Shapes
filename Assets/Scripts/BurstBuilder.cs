@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class BurstBuilder
 {
-	public void AddDashes(List<FlyingRectangle> rectangles, DashesSettings settings, List<Color> colors)
+	public void AddDashes(List<FlyingRectangle> rectangles, DashesSettings settings, List<Color> colors, float startDistance)
 	{
 		const int SideCount = 2;
 		float centerRow = (settings.rowCount - 1) / 2f;
@@ -15,7 +15,7 @@ public class BurstBuilder
 			dash.durationSeconds = settings.durationSeconds;
 			dash.side = GetSide(dashIndex);
 			dash.height = (centerRow - rowIndex) * settings.rowSpacing;
-			dash.startDistance = settings.startDistance;
+			dash.startDistance = startDistance;
 			dash.travelDistance = settings.travelDistance;
 			dash.length = settings.length;
 			dash.thickness = settings.thickness;
@@ -24,7 +24,7 @@ public class BurstBuilder
 		}
 	}
 
-	public void AddSquares(List<FlyingRectangle> rectangles, FlyingSquaresSettings settings, List<Color> colors)
+	public void AddSquares(List<FlyingRectangle> rectangles, FlyingSquaresSettings settings, List<Color> colors, float startDistance)
 	{
 		for (int squareIndex = 0; squareIndex < settings.count; squareIndex++)
 		{
@@ -33,7 +33,7 @@ public class BurstBuilder
 			square.durationSeconds = Random.Range(settings.minimumDurationSeconds, settings.maximumDurationSeconds);
 			square.side = GetSide(squareIndex);
 			square.height = Random.Range(-settings.maximumHeightOffset, settings.maximumHeightOffset);
-			square.startDistance = settings.startDistance;
+			square.startDistance = startDistance;
 			square.travelDistance = Random.Range(settings.minimumTravelDistance, settings.maximumTravelDistance);
 			square.length = Random.Range(settings.minimumSize, settings.maximumSize);
 			square.thickness = square.length;

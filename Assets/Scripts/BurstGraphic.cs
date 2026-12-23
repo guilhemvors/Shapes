@@ -23,8 +23,8 @@ public class BurstGraphic : EffectGraphic
 	public void Play(BurstBuilder burstBuilder, List<Color> colors)
 	{
 		rectangles.Clear();
-		burstBuilder.AddDashes(rectangles, settings.dashes, colors);
-		burstBuilder.AddSquares(rectangles, settings.squares, colors);
+		burstBuilder.AddDashes(rectangles, settings.dashes, colors, settings.startDistance);
+		burstBuilder.AddSquares(rectangles, settings.squares, colors, settings.startDistance);
 		Restart();
 	}
 

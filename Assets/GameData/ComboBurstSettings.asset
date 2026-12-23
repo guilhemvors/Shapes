@@ -12,23 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b184eb83191522e46b0f40fcaf5588ac, type: 3}
   m_Name: ComboBurstSettings
   m_EditorClassIdentifier: Assembly-CSharp::BurstSettings
+  startDistance: 210
   dashes:
     rowCount: 3
     rowSpacing: 43
     rowDelaySeconds: 0.04
     length: 122
     thickness: 18
-    startDistance: 130
-    travelDistance: 259
+    travelDistance: 266
     durationSeconds: 0.36
   squares:
     count: 8
     minimumSize: 18
     maximumSize: 25
-    startDistance: 124
     maximumHeightOffset: 50
     minimumTravelDistance: 162
-    maximumTravelDistance: 342
+    maximumTravelDistance: 310
     minimumDurationSeconds: 0.42
     maximumDurationSeconds: 0.58
     maximumDelaySeconds: 0.07

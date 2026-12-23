@@ -20,7 +20,7 @@ public class ComboText
 			failAnimation.Rewind();
 		}
 
-		text.text = "x" + stage;
+		text.text = "Combo x" + stage;
 		upgradeAnimation.Play();
 	}
 
