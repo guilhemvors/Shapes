@@ -20,8 +20,13 @@ public abstract class CurveAnimation : MonoBehaviour
 	public void Rewind()
 	{
 		enabled = false;
-		float startValue = valueOverSeconds.Evaluate(0f);
-		ApplyValue(startValue);
+		ApplyAt(0f);
+	}
+
+	protected virtual void ApplyAt(float seconds)
+	{
+		float value = valueOverSeconds.Evaluate(seconds);
+		ApplyValue(value);
 	}
 
 	protected abstract void ApplyValue(float value);
@@ -39,7 +44,6 @@ public abstract class CurveAnimation : MonoBehaviour
 
 	private void ApplyCurrentValue()
 	{
-		float value = valueOverSeconds.Evaluate(ElapsedSeconds);
-		ApplyValue(value);
+		ApplyAt(ElapsedSeconds);
 	}
 }

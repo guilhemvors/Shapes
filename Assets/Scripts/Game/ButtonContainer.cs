@@ -62,7 +62,7 @@ public class ButtonContainer : MonoBehaviour
 
 		if (button.shapeLight.IsLit)
 		{
-			PopAnimation bounceAnimation = button.tapFeedback.litTapAnimation;
+			JellyAnimation bounceAnimation = button.tapFeedback.litTapAnimation;
 			button.shapeLight.Press(bounceAnimation.DurationSeconds);
 			bounceAnimation.Play();
 			round.RewardTap(shapeGrid.colorPalette);
