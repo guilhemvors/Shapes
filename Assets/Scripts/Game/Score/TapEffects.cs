@@ -1,12 +1,12 @@
 [System.Serializable]
-public class TapReward
+public class TapEffects
 {
 	public ParticleEffect comboEffect = new ParticleEffect();
-	public LitTapSound litTapSound = new LitTapSound();
+	public TapSounds sounds = new TapSounds();
 
 	public void Begin()
 	{
 		comboEffect.Clear();
-		litTapSound.Prepare();
+		sounds.Prepare();
 	}
 }

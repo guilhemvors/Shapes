@@ -27,7 +27,7 @@ public class Round
 	public void PenalizeTap()
 	{
 		timer.ApplyPenalty(settings.wrongTapPenaltySeconds);
-		BreakCombo();
+		scoring.PenalizeTap();
 	}
 
 	public void BreakCombo()

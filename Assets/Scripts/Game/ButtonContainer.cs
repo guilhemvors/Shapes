@@ -78,7 +78,7 @@ public class ButtonContainer : MonoBehaviour
 	private void EndRound()
 	{
 		shapeGrid.TurnOffAllShapes();
-		round.scoring.tapReward.comboEffect.Clear();
+		round.scoring.tapEffects.comboEffect.Clear();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
 		// Adding 0 saves the score again if the best score was reset after the last point.
 		round.scoring.score.Increase(0);

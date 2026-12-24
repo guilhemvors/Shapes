@@ -2502,14 +2502,16 @@ MonoBehaviour:
           failAnimations:
           - {fileID: 1736653308}
           - {fileID: 1736653305}
-      tapReward:
+      tapEffects:
         comboEffect:
           rootParticles: {fileID: 2034211739}
-        litTapSound:
-          audioSource: {fileID: 801793964}
-          options: {fileID: 11400000, guid: 8508ce28b6c6411489be6d52ea688fef, type: 2}
+        sounds:
+          effectPlayer:
+            audioSource: {fileID: 801793964}
+            options: {fileID: 11400000, guid: 8508ce28b6c6411489be6d52ea688fef, type: 2}
           shepardTone:
             settings: {fileID: 11400000, guid: e3da4c82aa53428429fdcac614d37463, type: 2}
+          wrongTapClip: {fileID: 8300000, guid: ff32c788b2d7d2943807746015135481, type: 3}
   endScreen: {fileID: 359000925}
 --- !u!1 &444536965
 GameObject:

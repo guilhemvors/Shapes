@@ -3,23 +3,29 @@ public class ComboScoring
 {
 	public Score score = new Score();
 	public Combo combo = new Combo();
-	public TapReward tapReward = new TapReward();
+	public TapEffects tapEffects = new TapEffects();
 
 	public void Begin()
 	{
 		score.Begin();
 		combo.Begin();
-		tapReward.Begin();
+		tapEffects.Begin();
 	}
 
 	public void RewardTap(int pointsPerTile, PaletteData colorPalette)
 	{
-		tapReward.litTapSound.Play(combo.ChainedTaps);
+		tapEffects.sounds.PlayLitTap(combo.ChainedTaps);
 		bool isTapCelebrated = combo.Increase();
 		score.Increase(pointsPerTile * combo.Stage);
 		if (isTapCelebrated)
 		{
-			tapReward.comboEffect.Show(colorPalette);
+			tapEffects.comboEffect.Show(colorPalette);
 		}
+	}
+
+	public void PenalizeTap()
+	{
+		tapEffects.sounds.PlayWrongTap();
+		combo.Break();
 	}
 }
