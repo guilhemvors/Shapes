@@ -38,7 +38,7 @@ public class ButtonContainer : MonoBehaviour
 	public void ResetHighScore()
 	{
 		round.scoring.score.ResetBestScore();
-		endScreen.ShowResetHighScore();
+		endScreen.ResetScores();
 	}
 #endif
 

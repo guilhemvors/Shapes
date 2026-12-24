@@ -2,39 +2,27 @@ using UnityEngine;
 
 public class EndScreen : MonoBehaviour
 {
-	public ScorePanel newHighScorePanel = null;
-	public ScorePanel highScoreKeptPanel = null;
-	public Celebration celebration = new Celebration();
+	public ScoreSummary scoreSummary = new ScoreSummary();
+	public LeaderboardPanel leaderboardPanel = null;
 
 	public void Show(Score score, PaletteData colorPalette)
 	{
-		int roundScore = score.CurrentScore;
-		int previousHighScore = score.bestScore.PreviousScore;
 		gameObject.SetActive(true);
-		if (roundScore > previousHighScore)
-		{
-			newHighScorePanel.Show(roundScore, previousHighScore);
-			celebration.Show(colorPalette);
-		}
-		else
-		{
-			highScoreKeptPanel.Show(previousHighScore, roundScore);
-		}
+		scoreSummary.Show(score, colorPalette);
+		leaderboardPanel.AddRound(score.CurrentScore);
 	}
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-	public void ShowResetHighScore()
+	public void ResetScores()
 	{
-		newHighScorePanel.ShowHighScore(0);
-		highScoreKeptPanel.ShowHighScore(0);
+		scoreSummary.ShowResetHighScore();
+		leaderboardPanel.ResetScores();
 	}
 #endif
 
 	public void Hide()
 	{
-		celebration.Clear();
-		newHighScorePanel.Hide();
-		highScoreKeptPanel.Hide();
+		scoreSummary.Hide();
 		gameObject.SetActive(false);
 	}
 }
