@@ -12,13 +12,10 @@ public class StartCountdown : MonoBehaviour
 	// Called by the start screen and by the onClick event of the restart button.
 	public void Play()
 	{
-		if (gameObject.activeSelf)
-		{
-			return;
-		}
-
 		buttonContainer.PrepareRound();
 		gameObject.SetActive(true);
+		// A second call restarts the countdown instead of running two.
+		StopAllCoroutines();
 		StartCoroutine(CountDown());
 	}
 
