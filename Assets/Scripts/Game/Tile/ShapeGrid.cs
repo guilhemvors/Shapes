@@ -6,14 +6,13 @@ public class ShapeGrid
 {
 	public List<ButtonClickHandler> buttons = new List<ButtonClickHandler>();
 	public PaletteData colorPalette = null;
-
-	private float nextLightTime = 0f;
+	public LightSequence lightSequence = new LightSequence();
 
 	public bool HasMissedShape { get { return buttons.Exists(button => button.shapeLight.IsMissed); } }
 
 	public void Reset()
 	{
-		nextLightTime = Time.time;
+		lightSequence.Begin();
 		TurnOffAllShapes();
 	}
 
@@ -36,21 +35,17 @@ public class ShapeGrid
 		}
 	}
 
-	public void LightNextShape(RoundSettings settings)
+	public void LightNextShapes(RoundSettings settings, float elapsedSeconds)
 	{
-		if (Time.time < nextLightTime)
+		lightSequence.BeginDuePattern(elapsedSeconds);
+		LitPatternStep dueStep = lightSequence.TakeDueStep();
+		if (dueStep != null)
 		{
-			return;
+			LightStep(dueStep);
 		}
-
-		float lightIntervalSeconds = Random.Range(settings.minimumLightIntervalSeconds, settings.maximumLightIntervalSeconds);
-		nextLightTime = Time.time + lightIntervalSeconds;
-		List<ButtonClickHandler> unlitButtons = buttons.FindAll(button => button.shapeLight.IsUnlit);
-		if (unlitButtons.Count > 0)
+		else if (!lightSequence.HasPattern && lightSequence.TakeDueRandomLight(settings))
 		{
-			ButtonClickHandler nextButton = RandomPicker.Pick(unlitButtons);
-			PaletteColor paletteColor = RandomPicker.Pick(colorPalette.paletteColors);
-			nextButton.shapeLight.TurnOn(paletteColor.color, paletteColor.litSeconds);
+			LightRandomShape();
 		}
 	}
 
@@ -72,6 +67,31 @@ public class ShapeGrid
 				PaletteColor paletteColor = RandomPicker.Pick(colorPalette.paletteColors);
 				button.shapeLight.appearance.ShowLit(paletteColor.color);
 			}
+		}
+	}
+
+	private void LightStep(LitPatternStep step)
+	{
+		bool hasFixedColor = step.paletteIndex >= 0 && step.paletteIndex < colorPalette.paletteColors.Count;
+		PaletteColor paletteColor = hasFixedColor ? colorPalette.paletteColors[step.paletteIndex] : RandomPicker.Pick(colorPalette.paletteColors);
+		foreach (int tileIndex in step.tileIndices)
+		{
+			ShapeLight shapeLight = buttons[tileIndex].shapeLight;
+			if (shapeLight.IsUnlit)
+			{
+				shapeLight.TurnOn(paletteColor.color, paletteColor.litSeconds);
+			}
+		}
+	}
+
+	private void LightRandomShape()
+	{
+		List<ButtonClickHandler> unlitButtons = buttons.FindAll(button => button.shapeLight.IsUnlit);
+		if (unlitButtons.Count > 0)
+		{
+			ButtonClickHandler nextButton = RandomPicker.Pick(unlitButtons);
+			PaletteColor paletteColor = RandomPicker.Pick(colorPalette.paletteColors);
+			nextButton.shapeLight.TurnOn(paletteColor.color, paletteColor.litSeconds);
 		}
 	}
 }

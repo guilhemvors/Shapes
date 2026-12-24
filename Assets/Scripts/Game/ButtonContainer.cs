@@ -21,7 +21,7 @@ public class ButtonContainer : MonoBehaviour
 		}
 
 		shapeGrid.TurnOffExpiredShapes();
-		shapeGrid.LightNextShape(round.settings);
+		shapeGrid.LightNextShapes(round.settings, round.timer.ElapsedSeconds);
 		shapeGrid.BlinkExpiringShapes(round.settings.blinkSeconds);
 	}
 

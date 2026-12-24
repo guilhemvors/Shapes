@@ -1925,6 +1925,9 @@ MonoBehaviour:
     - {fileID: 1712506010}
     - {fileID: 1329412715}
     colorPalette: {fileID: 11400000, guid: 18343cf76d724e644b2a8b69c3136239, type: 2}
+    lightSequence:
+      picker:
+        settings: {fileID: 11400000, guid: ac7f133977e8b5342bb53e60b056f49c, type: 2}
   round:
     settings: {fileID: 11400000, guid: 5b10cffabf7c311488f76786521aa0c6, type: 2}
     timer:

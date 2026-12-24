@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61a083aec50b7aa47996d4d5cb7f3a1f, type: 3}
+  m_Name: Easy Corners
+  m_EditorClassIdentifier: Assembly-CSharp::LitPattern
+  difficulty: 0
+  steps:
+  - tileIndices: 00000000i
+    delaySeconds: 0
+    paletteIndex: 4
+  - tileIndices: 02000000i
+    delaySeconds: 0.75
+    paletteIndex: 3
+  - tileIndices: 08000000i
+    delaySeconds: 0.75
+    paletteIndex: 4
+  - tileIndices: 06000000i
+    delaySeconds: 0.75
+    paletteIndex: 3
+  - tileIndices: 04000000i
+    delaySeconds: 0.75
+    paletteIndex: 4

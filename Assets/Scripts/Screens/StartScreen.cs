@@ -5,6 +5,12 @@ public class StartScreen : MonoBehaviour
 	public ButtonContainer buttonContainer = null;
 	public SocialLinks socialLinks = null;
 
+	public void StartGame()
+	{
+		gameObject.SetActive(false);
+		buttonContainer.StartRound();
+	}
+
 	// The methods below are called by the onClick events of the start screen buttons.
 	public void Play()
 	{
@@ -29,12 +35,6 @@ public class StartScreen : MonoBehaviour
 	public void OpenInstagram()
 	{
 		Open(socialLinks.instagramAddress);
-	}
-
-	private void StartGame()
-	{
-		gameObject.SetActive(false);
-		buttonContainer.StartRound();
 	}
 
 	private void Open(string address)

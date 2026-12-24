@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51571634cffe68549a5989f64c6d455a, type: 3}
+  m_Name: PatternSettings
+  m_EditorClassIdentifier: Assembly-CSharp::PatternSettings
+  patterns:
+  - {fileID: 11400000, guid: e18e02321d554d9499d669a30598b1de, type: 2}
+  - {fileID: 11400000, guid: ade8714a86399144f9da434dd98fad58, type: 2}
+  - {fileID: 11400000, guid: 0979844a32b972f47a41325f3d4cc7ee, type: 2}
+  - {fileID: 11400000, guid: ccb8b69b5dae0344c8ba777530472593, type: 2}
+  - {fileID: 11400000, guid: 792c12e61c6c91646a14c375d04e6e7c, type: 2}
+  - {fileID: 11400000, guid: 62f3e24b049b4f4429649a7740c4634d, type: 2}
+  - {fileID: 11400000, guid: 5f3047dbca8259145aab0a3a4fa4dfb8, type: 2}
+  - {fileID: 11400000, guid: f9a8080b05d763b4eac09d0317d01552, type: 2}
+  - {fileID: 11400000, guid: 5beb24f1d81f66849ae1866b1e5ac531, type: 2}
+  - {fileID: 11400000, guid: 776cb55029c3b2b46a5e4dbd938c4844, type: 2}
+  - {fileID: 11400000, guid: 4bd66bf566e72fa41a1a90f6b4468ee1, type: 2}
+  - {fileID: 11400000, guid: 68c67481a9c723c42abe949ac7330c36, type: 2}
+  mediumStartSeconds: 20
+  hardStartSeconds: 40
+  pauseSeconds: 0.5
