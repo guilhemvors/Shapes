@@ -19,7 +19,7 @@ public class Round
 		timer.Show(settings);
 	}
 
-	public void RewardTap(ColorPalette colorPalette)
+	public void RewardTap(PaletteData colorPalette)
 	{
 		scoring.RewardTap(settings.pointsPerTile, colorPalette);
 	}

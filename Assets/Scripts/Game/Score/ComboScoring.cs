@@ -12,7 +12,7 @@ public class ComboScoring
 		comboEffect.Clear();
 	}
 
-	public void RewardTap(int pointsPerTile, ColorPalette colorPalette)
+	public void RewardTap(int pointsPerTile, PaletteData colorPalette)
 	{
 		bool isTapCelebrated = combo.Increase();
 		score.Increase(pointsPerTile * combo.Stage);

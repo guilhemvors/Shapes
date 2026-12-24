@@ -5,7 +5,7 @@ using UnityEngine;
 public class ShapeGrid
 {
 	public List<ButtonClickHandler> buttons = new List<ButtonClickHandler>();
-	public ColorPalette colorPalette = null;
+	public PaletteData colorPalette = null;
 
 	private float nextLightTime = 0f;
 
@@ -49,10 +49,8 @@ public class ShapeGrid
 		if (unlitButtons.Count > 0)
 		{
 			ButtonClickHandler nextButton = RandomPicker.Pick(unlitButtons);
-			Color litColor = RandomPicker.Pick(colorPalette.litColors);
-			float coldness = colorPalette.GetColdness(litColor);
-			float litSeconds = Mathf.Lerp(settings.warmestLitSeconds, settings.coldestLitSeconds, coldness);
-			nextButton.shapeLight.TurnOn(litColor, litSeconds);
+			PaletteColor paletteColor = RandomPicker.Pick(colorPalette.paletteColors);
+			nextButton.shapeLight.TurnOn(paletteColor.color, paletteColor.litSeconds);
 		}
 	}
 
@@ -64,15 +62,15 @@ public class ShapeGrid
 		}
 	}
 
-	public void SwitchColorPalette(ColorPalette newColorPalette)
+	public void SwitchColorPalette(PaletteData newColorPalette)
 	{
 		colorPalette = newColorPalette;
 		foreach (ButtonClickHandler button in buttons)
 		{
 			if (button.shapeLight.IsLit)
 			{
-				Color litColor = RandomPicker.Pick(colorPalette.litColors);
-				button.shapeLight.appearance.ShowLit(litColor);
+				PaletteColor paletteColor = RandomPicker.Pick(colorPalette.paletteColors);
+				button.shapeLight.appearance.ShowLit(paletteColor.color);
 			}
 		}
 	}

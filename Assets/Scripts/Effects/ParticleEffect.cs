@@ -8,10 +8,10 @@ public class ParticleEffect
 	// Plays and clears its child particle systems with it.
 	public ParticleSystem rootParticles = null;
 
-	public void Show(ColorPalette colorPalette)
+	public void Show(PaletteData colorPalette)
 	{
 		Clear();
-		Gradient gradient = CreateGradient(colorPalette.litColors);
+		Gradient gradient = CreateGradient(colorPalette.GetColors());
 		foreach (ParticleSystem particles in rootParticles.GetComponentsInChildren<ParticleSystem>())
 		{
 			ParticleSystem.MainModule main = particles.main;

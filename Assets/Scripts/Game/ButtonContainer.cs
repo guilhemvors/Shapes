@@ -42,9 +42,9 @@ public class ButtonContainer : MonoBehaviour
 	}
 #endif
 
-	public void SwitchColorPalette(ColorPalette colorPalette)
+	public void SwitchColorPalette(PaletteData colorPalette)
 	{
-		if (colorPalette == null || colorPalette.litColors.Count == 0)
+		if (colorPalette == null || colorPalette.paletteColors.Count == 0)
 		{
 			Debug.LogWarning("The color palette is missing or has no lit color, so it was not applied.");
 			return;

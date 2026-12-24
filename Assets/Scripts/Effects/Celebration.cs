@@ -4,9 +4,9 @@ public class Celebration
 	public SunburstGraphic sunburst = null;
 	public ParticleEffect confetti = new ParticleEffect();
 
-	public void Show(ColorPalette colorPalette)
+	public void Show(PaletteData colorPalette)
 	{
-		sunburst.Play(colorPalette.litColors);
+		sunburst.Play(colorPalette.GetColors());
 		confetti.Show(colorPalette);
 	}
 

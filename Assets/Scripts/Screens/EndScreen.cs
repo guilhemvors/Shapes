@@ -6,7 +6,7 @@ public class EndScreen : MonoBehaviour
 	public ScorePanel highScoreKeptPanel = null;
 	public Celebration celebration = new Celebration();
 
-	public void Show(Score score, ColorPalette colorPalette)
+	public void Show(Score score, PaletteData colorPalette)
 	{
 		int roundScore = score.CurrentScore;
 		int previousHighScore = score.bestScore.PreviousScore;
