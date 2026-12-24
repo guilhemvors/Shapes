@@ -13,7 +13,7 @@ public class Combo
 		get
 		{
 			int startedStages = (ChainedTaps + settings.correctTapsPerStage - 1) / settings.correctTapsPerStage;
-			return Mathf.Min(startedStages, settings.maximumStage);
+			return startedStages;
 		}
 	}
 
@@ -28,7 +28,7 @@ public class Combo
 	{
 		int previousStage = Stage;
 		ChainedTaps++;
-		bool isCelebrated = Stage > previousStage || Stage == settings.maximumStage;
+		bool isCelebrated = Stage > previousStage;
 		if (isCelebrated)
 		{
 			comboText.ShowUpgrade(Stage);
