@@ -2,24 +2,14 @@ using UnityEngine;
 
 public class StartScreen : MonoBehaviour
 {
-	public ButtonContainer buttonContainer = null;
+	public StartCountdown startCountdown = null;
 	public SocialLinks socialLinks = null;
-
-	public void StartGame()
-	{
-		gameObject.SetActive(false);
-		buttonContainer.StartRound();
-	}
 
 	// The methods below are called by the onClick events of the start screen buttons.
 	public void Play()
 	{
-		// The second tap of a double tap would otherwise hit an unlit tile and cost time.
-		const float DoubleTapSeconds = 0.3f;
-		if (!IsInvoking(nameof(StartGame)))
-		{
-			Invoke(nameof(StartGame), DoubleTapSeconds);
-		}
+		gameObject.SetActive(false);
+		startCountdown.Play();
 	}
 
 	public void OpenFacebook()

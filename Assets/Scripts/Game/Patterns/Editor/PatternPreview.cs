@@ -54,12 +54,10 @@ public class PatternPreview
 		StartScreen startScreen = Object.FindAnyObjectByType<StartScreen>();
 		if (startScreen != null)
 		{
-			startScreen.StartGame();
+			startScreen.gameObject.SetActive(false);
 		}
-		else
-		{
-			buttonContainer.StartRound();
-		}
+
+		buttonContainer.StartRound();
 	}
 
 	private void Update()

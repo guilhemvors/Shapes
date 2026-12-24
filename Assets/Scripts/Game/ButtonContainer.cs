@@ -25,11 +25,17 @@ public class ButtonContainer : MonoBehaviour
 		shapeGrid.BlinkExpiringShapes(round.settings.blinkSeconds);
 	}
 
-	// Called by the start screen and by the onClick event of the restart button.
-	public void StartRound()
+	// Shows the board of a new round, which waits for StartRound.
+	public void PrepareRound()
 	{
 		endScreen.Hide();
 		shapeGrid.Reset();
+		round.Prepare();
+	}
+
+	public void StartRound()
+	{
+		PrepareRound();
 		round.Begin();
 		enabled = true;
 	}

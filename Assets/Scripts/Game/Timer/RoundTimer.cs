@@ -12,11 +12,16 @@ public class RoundTimer
 	public float ElapsedSeconds { get { return Time.time - startTime; } }
 	private float RemainingSeconds { get { return Mathf.Max(0f, endTime - Time.time); } }
 
+	public void ShowFullTime(RoundSettings settings)
+	{
+		timeGauge.Reset();
+		timeGauge.Show(settings.roundSeconds, settings);
+	}
+
 	public void Begin(float seconds)
 	{
 		startTime = Time.time;
 		endTime = startTime + seconds;
-		timeGauge.Reset();
 	}
 
 	public void ApplyPenalty(float seconds)

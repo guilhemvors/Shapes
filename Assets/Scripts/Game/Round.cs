@@ -7,11 +7,15 @@ public class Round
 
 	public bool IsOver { get { return timer.IsOver; } }
 
+	public void Prepare()
+	{
+		timer.ShowFullTime(settings);
+		scoring.Begin();
+	}
+
 	public void Begin()
 	{
 		timer.Begin(settings.roundSeconds);
-		ShowRemainingTime();
-		scoring.Begin();
 	}
 
 	public void ShowRemainingTime()
