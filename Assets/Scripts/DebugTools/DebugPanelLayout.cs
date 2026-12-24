@@ -62,6 +62,16 @@ public class DebugPanelLayout
 		button.anchoredPosition = placement.position;
 	}
 
+	// Both buttons must have the same parent area.
+	public void CreateMirroredButton(Transform parent, string text, RectTransform source, UnityAction action)
+	{
+		RectTransform button = CreateButton(parent, text, source.sizeDelta, action);
+		button.anchorMin = new Vector2(1f - source.anchorMax.x, source.anchorMin.y);
+		button.anchorMax = new Vector2(1f - source.anchorMin.x, source.anchorMax.y);
+		button.pivot = new Vector2(1f - source.pivot.x, source.pivot.y);
+		button.anchoredPosition = new Vector2(-source.anchoredPosition.x, source.anchoredPosition.y);
+	}
+
 	private RectTransform CreateButton(Transform parent, string text, Vector2 size, UnityAction action)
 	{
 		GameObject buttonObject = Object.Instantiate(buttonTemplate, parent, false);
@@ -74,7 +84,7 @@ public class DebugPanelLayout
 		label.text = text;
 		label.enableAutoSizing = true;
 		label.fontSizeMax = 56f;
-		label.rectTransform.sizeDelta = new Vector2(size.x - 20f, 70f);
+		label.rectTransform.sizeDelta = new Vector2(size.x - 40f, 70f);
 
 		RectTransform rectTransform = buttonObject.transform as RectTransform;
 		rectTransform.sizeDelta = size;

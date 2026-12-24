@@ -14,11 +14,13 @@ public class DebugPanel
 		DebugPanelLayout layout = new DebugPanelLayout(endScreen.Find("Foreground/RestartButton").gameObject);
 		RectTransform root = layout.CreateArea("DebugPanel", endScreen.parent);
 		root.gameObject.SetActive(false);
-		layout.CreateCornerButton(root, "Debug", new Rect(-60f, -185f, 110f, 100f), Toggle);
+		RectTransform optionsButton = endScreen.parent.Find("OptionsButton") as RectTransform;
+		layout.CreateMirroredButton(root, "Debug", optionsButton, Toggle);
 
 		RectTransform contentArea = layout.CreateArea("Content", root);
 		content = contentArea.gameObject;
 		content.SetActive(false);
+		content.AddComponent<PausingMenu>();
 		Object.Instantiate(endScreen.Find("Background"), contentArea, false);
 		layout.CreateCornerButton(contentArea, "Close", new Rect(-60f, -60f, 260f, 130f), Toggle);
 
@@ -44,10 +46,7 @@ public class DebugPanel
 
 	private void Toggle()
 	{
-		bool isOpen = !content.activeSelf;
-		content.SetActive(isOpen);
-		// The whole game runs on scaled time, so this pauses it.
-		Time.timeScale = isOpen ? 0f : 1f;
+		content.SetActive(!content.activeSelf);
 	}
 
 	private void AddPoints()
