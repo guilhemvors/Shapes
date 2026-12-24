@@ -25,6 +25,16 @@ public class DebugPanelLayout
 		return rectTransform;
 	}
 
+	// Unity ignores the sorting override while the area is inactive.
+	public void DrawAboveEndScreen(RectTransform area)
+	{
+		const int AboveEndScreenOrder = 3;
+		Canvas canvas = area.gameObject.AddComponent<Canvas>();
+		canvas.overrideSorting = true;
+		canvas.sortingOrder = AboveEndScreenOrder;
+		area.gameObject.AddComponent<GraphicRaycaster>();
+	}
+
 	public RectTransform CreateToolList(Transform parent)
 	{
 		RectTransform tools = CreateArea("Tools", parent);

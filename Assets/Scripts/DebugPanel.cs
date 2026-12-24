@@ -11,7 +11,7 @@ public class DebugPanel
 	{
 		this.buttonContainer = buttonContainer;
 		Transform endScreen = buttonContainer.endScreen.transform;
-		DebugPanelLayout layout = new DebugPanelLayout(endScreen.Find("RestartButton").gameObject);
+		DebugPanelLayout layout = new DebugPanelLayout(endScreen.Find("Foreground/RestartButton").gameObject);
 		RectTransform root = layout.CreateArea("DebugPanel", endScreen.parent);
 		root.gameObject.SetActive(false);
 		layout.CreateCornerButton(root, "Debug", new Rect(-60f, -185f, 110f, 100f), Toggle);
@@ -26,6 +26,7 @@ public class DebugPanel
 		layout.CreateToolButton(tools, "Reset high score", buttonContainer.ResetHighScore);
 		layout.CreateToolButton(tools, "Add 1000", AddPoints);
 		root.gameObject.SetActive(true);
+		layout.DrawAboveEndScreen(root);
 	}
 
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
