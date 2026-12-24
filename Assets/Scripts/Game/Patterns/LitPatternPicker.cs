@@ -5,10 +5,10 @@ public class LitPatternPicker
 {
 	public PatternSettings settings = null;
 
-	// Returns null when neither the current difficulty nor an easier one has a pattern.
+	// Returns null when the patterns are disabled, or when neither the current difficulty nor an easier one has a pattern.
 	public LitPattern Pick(float elapsedSeconds, LitPattern previousPattern)
 	{
-		if (settings == null)
+		if (settings == null || !settings.arePatternsEnabled)
 		{
 			return null;
 		}

@@ -23,6 +23,7 @@ public class PreviewSettings
 
 		// Both start times stay at 0, so the picker accepts a pattern of any difficulty.
 		patternSettings = ScriptableObject.CreateInstance<PatternSettings>();
+		patternSettings.arePatternsEnabled = true;
 		patternSettings.patterns = new List<LitPattern> { pattern };
 		float loopPauseSeconds = originalPatternSettings != null ? originalPatternSettings.pauseSeconds : 0f;
 		patternSettings.pauseSeconds = isLooping ? loopPauseSeconds : float.PositiveInfinity;

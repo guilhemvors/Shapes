@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51571634cffe68549a5989f64c6d455a, type: 3}
   m_Name: PatternSettings
   m_EditorClassIdentifier: Assembly-CSharp::PatternSettings
+  arePatternsEnabled: 0
   patterns:
   - {fileID: 11400000, guid: e18e02321d554d9499d669a30598b1de, type: 2}
   - {fileID: 11400000, guid: ade8714a86399144f9da434dd98fad58, type: 2}
