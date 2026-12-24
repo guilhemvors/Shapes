@@ -6,11 +6,6 @@ public class ButtonContainer : MonoBehaviour
 	public Round round = new Round();
 	public EndScreen endScreen = null;
 
-	private void Start()
-	{
-		StartRound();
-	}
-
 	private void Update()
 	{
 		round.ShowRemainingTime();
@@ -30,7 +25,7 @@ public class ButtonContainer : MonoBehaviour
 		shapeGrid.BlinkExpiringShapes(round.settings.blinkSeconds);
 	}
 
-	// Also called by the onClick event of the restart button.
+	// Called by the start screen and by the onClick event of the restart button.
 	public void StartRound()
 	{
 		endScreen.Hide();

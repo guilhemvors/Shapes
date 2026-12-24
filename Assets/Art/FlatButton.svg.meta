@@ -42,7 +42,7 @@ ScriptedImporter:
     SpriteName: FlatButton
     SpritePivot: {x: 0.5, y: 0.5}
     SpriteAlignment: 0
-    SpriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    SpriteBorder: {x: 80, y: 120, z: 80, w: 100}
     SpriteRect:
       serializedVersion: 2
       x: 0

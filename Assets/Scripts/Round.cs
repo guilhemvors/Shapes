@@ -10,6 +10,7 @@ public class Round
 	public void Begin()
 	{
 		timer.Begin(settings.roundSeconds);
+		ShowRemainingTime();
 		scoring.Begin();
 	}
 
