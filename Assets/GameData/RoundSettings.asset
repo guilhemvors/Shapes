@@ -16,6 +16,6 @@ MonoBehaviour:
   pointsPerTile: 1
   wrongTapPenaltySeconds: 5
   blinkSeconds: 0.2
-  minimumLightIntervalSeconds: 0.3
-  maximumLightIntervalSeconds: 1.5
+  minimumLightIntervalSeconds: 0.25
+  maximumLightIntervalSeconds: 0.8
   lowTimeSeconds: 10
