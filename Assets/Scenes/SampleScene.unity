@@ -542,7 +542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0.43137255, a: 1}
+  m_Color: {r: 0.13333334, g: 0.13333334, b: 0.23137255, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -585,7 +585,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caea1b9bf4d71ed4baa1408b779ec487, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceGraphic
-  interfaceColor: {fileID: 11400000, guid: 581d706f32d9d004494ab54eaf3a7477, type: 2}
+  interfaceColor: {fileID: 11400000, guid: 58d0cb5852e83c247a5e29d10fc991ca, type: 2}
   graphic: {fileID: 83490294}
 --- !u!114 &83490297
 MonoBehaviour:
@@ -3626,7 +3626,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caea1b9bf4d71ed4baa1408b779ec487, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceGraphic
-  interfaceColor: {fileID: 11400000, guid: d692d260dd0576e4ab624878c4a30066, type: 2}
+  interfaceColor: {fileID: 11400000, guid: 34b0d6148024f1a469cd4a2362a999be, type: 2}
   graphic: {fileID: 666761137}
 --- !u!114 &666761137
 MonoBehaviour:
@@ -3641,7 +3641,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.22745098, g: 0.5254902, b: 1, a: 1}
+  m_Color: {r: 0.2901961, g: 0.30588236, b: 0.4117647, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4008,7 +4008,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.22745098, g: 0.5254902, b: 1, a: 1}
+  m_Color: {r: 0.2901961, g: 0.30588236, b: 0.4117647, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4051,7 +4051,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caea1b9bf4d71ed4baa1408b779ec487, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceGraphic
-  interfaceColor: {fileID: 11400000, guid: d692d260dd0576e4ab624878c4a30066, type: 2}
+  interfaceColor: {fileID: 11400000, guid: 34b0d6148024f1a469cd4a2362a999be, type: 2}
   graphic: {fileID: 739968238}
 --- !u!114 &739968241
 MonoBehaviour:
@@ -5888,7 +5888,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caea1b9bf4d71ed4baa1408b779ec487, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceGraphic
-  interfaceColor: {fileID: 11400000, guid: d692d260dd0576e4ab624878c4a30066, type: 2}
+  interfaceColor: {fileID: 11400000, guid: 34b0d6148024f1a469cd4a2362a999be, type: 2}
   graphic: {fileID: 1131008265}
 --- !u!114 &1131008265
 MonoBehaviour:
@@ -5903,7 +5903,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.22745098, g: 0.5254902, b: 1, a: 1}
+  m_Color: {r: 0.2901961, g: 0.30588236, b: 0.4117647, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
