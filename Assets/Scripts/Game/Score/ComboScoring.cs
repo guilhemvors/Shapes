@@ -3,22 +3,23 @@ public class ComboScoring
 {
 	public Score score = new Score();
 	public Combo combo = new Combo();
-	public ParticleEffect comboEffect = new ParticleEffect();
+	public TapReward tapReward = new TapReward();
 
 	public void Begin()
 	{
 		score.Begin();
 		combo.Begin();
-		comboEffect.Clear();
+		tapReward.Begin();
 	}
 
 	public void RewardTap(int pointsPerTile, PaletteData colorPalette)
 	{
+		tapReward.litTapSound.Play(combo.ChainedTaps);
 		bool isTapCelebrated = combo.Increase();
 		score.Increase(pointsPerTile * combo.Stage);
 		if (isTapCelebrated)
 		{
-			comboEffect.Show(colorPalette);
+			tapReward.comboEffect.Show(colorPalette);
 		}
 	}
 }

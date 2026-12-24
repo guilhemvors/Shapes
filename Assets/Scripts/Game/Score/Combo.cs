@@ -6,20 +6,20 @@ public class Combo
 	public ComboSettings settings = null;
 	public ComboText comboText = new ComboText();
 
-	private int chainedTaps = 0;
+	public int ChainedTaps { get; private set; } = 0;
 
 	public int Stage
 	{
 		get
 		{
-			int startedStages = (chainedTaps + settings.correctTapsPerStage - 1) / settings.correctTapsPerStage;
+			int startedStages = (ChainedTaps + settings.correctTapsPerStage - 1) / settings.correctTapsPerStage;
 			return Mathf.Min(startedStages, settings.maximumStage);
 		}
 	}
 
 	public void Begin()
 	{
-		chainedTaps = 0;
+		ChainedTaps = 0;
 		comboText.Hide();
 	}
 
@@ -27,7 +27,7 @@ public class Combo
 	public bool Increase()
 	{
 		int previousStage = Stage;
-		chainedTaps++;
+		ChainedTaps++;
 		bool isCelebrated = Stage > previousStage || Stage == settings.maximumStage;
 		if (isCelebrated)
 		{
@@ -39,9 +39,9 @@ public class Combo
 
 	public void Break()
 	{
-		if (chainedTaps > 0)
+		if (ChainedTaps > 0)
 		{
-			chainedTaps = 0;
+			ChainedTaps = 0;
 			comboText.ShowFail();
 		}
 	}
