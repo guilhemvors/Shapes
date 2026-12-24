@@ -1,11 +1,15 @@
-using TMPro;
+using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 public class FadeAnimation : CurveAnimation
 {
-	public TextMeshProUGUI text = null;
+	[FormerlySerializedAs("text")] public Graphic graphic = null;
 
 	protected override void ApplyValue(float value)
 	{
-		text.alpha = value;
+		Color color = graphic.color;
+		color.a = value;
+		graphic.color = color;
 	}
 }
