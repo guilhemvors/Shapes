@@ -3,7 +3,7 @@ public class ComboScoring
 {
 	public Score score = new Score();
 	public Combo combo = new Combo();
-	public ComboEffect comboEffect = new ComboEffect();
+	public ParticleEffect comboEffect = new ParticleEffect();
 
 	public void Begin()
 	{
