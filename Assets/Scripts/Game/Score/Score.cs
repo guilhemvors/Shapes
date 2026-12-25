@@ -32,7 +32,7 @@ public class Score
 
 	private void Show()
 	{
-		scoreText.text = CurrentScore.ToString();
+		scoreText.text = EqualWidthDigits.Format(CurrentScore.ToString());
 		bestScore.Show();
 	}
 }

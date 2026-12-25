@@ -30,6 +30,7 @@ public class PulsingTimeText
 		displayedSeconds = Mathf.CeilToInt(remainingSeconds);
 		int minutes = displayedSeconds / SecondsPerMinute;
 		int seconds = displayedSeconds % SecondsPerMinute;
-		text.text = string.Format("{0}:{1:00}", minutes, seconds);
+		string formattedTime = string.Format("{0}:{1:00}", minutes, seconds);
+		text.text = EqualWidthDigits.Format(formattedTime);
 	}
 }
